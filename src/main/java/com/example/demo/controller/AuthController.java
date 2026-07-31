@@ -51,8 +51,11 @@ public class AuthController {
         ApiResponse response = new ApiResponse( true, "User Register",
                 HttpStatus.CREATED.value()
         );
-
-        userService.create(User.builder().email(userEmail).password(password).name(userName).build());
+        User user = new User();
+        user.setEmail(userEmail);
+        user.setName(userName);
+        user.setPassword(password);
+        userService.create(user);
         return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
